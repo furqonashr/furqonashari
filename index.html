@@ -32,7 +32,7 @@
   --bg:#0a1322;
   --surface:#111d31;
   --ink:#eef2f7;
-  --muted:#9aa6b8;
+  --muted:#bbc8da;
   --line:#22314a;
   --accent:#c6f432;
   --name:#c6f432;
@@ -40,21 +40,21 @@
   --accent-soft:#1f2c14;
   --band:#13213a;
   --band-ink:#eef2f7;
-  --band-muted:#93a0b4;
+  --band-muted:#b9c7db;
   --font-display:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0a1322;--surface:#111d31;--ink:#eef2f7;--muted:#9aa6b8;--line:#22314a;
-    --accent:#c6f432;--name:#c6f432;--lime:#c6f432;--lav:#b4a7ff;--lav-soft:#221f3d;--accent-soft:#1f2c14;--band:#13213a;--band-ink:#eef2f7;--band-muted:#93a0b4;
+    --bg:#0a1322;--surface:#111d31;--ink:#eef2f7;--muted:#bbc8da;--line:#22314a;
+    --accent:#c6f432;--name:#c6f432;--lime:#c6f432;--lav:#b4a7ff;--lav-soft:#221f3d;--accent-soft:#1f2c14;--band:#13213a;--band-ink:#eef2f7;--band-muted:#b9c7db;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0a1322;--surface:#111d31;--ink:#eef2f7;--muted:#9aa6b8;--line:#22314a;
-  --accent:#c6f432;--name:#c6f432;--lime:#c6f432;--lav:#b4a7ff;--lav-soft:#221f3d;--accent-soft:#1f2c14;--band:#13213a;--band-ink:#eef2f7;--band-muted:#93a0b4;
+  --bg:#0a1322;--surface:#111d31;--ink:#eef2f7;--muted:#bbc8da;--line:#22314a;
+  --accent:#c6f432;--name:#c6f432;--lime:#c6f432;--lav:#b4a7ff;--lav-soft:#221f3d;--accent-soft:#1f2c14;--band:#13213a;--band-ink:#eef2f7;--band-muted:#b9c7db;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -338,7 +338,31 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted)}
 @keyframes apbar{from{transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){.about-pts li,.about-pts li::before{transition:none}.about-pts li:hover{transform:none}.js .about-pts.go li,.js .about-pts.go li::before,.js .about-pts.go li::after{animation:none}}
 .about-lede{font-size:1.06rem;line-height:1.65;margin:0}
-</style></head>
+</style>
+<style>
+/* Budget management summary and small-text readability */
+.budget-scope .sec-head{margin-bottom:12px}
+.budget-lede{color:var(--muted);font-size:16px;max-width:630px;margin:0 0 25px}
+.budget-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.budget-tile{padding:18px 17px;min-width:0;display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:transform .28s,border-color .28s,box-shadow .28s}
+.budget-tile:hover{transform:translateY(-5px);border-color:var(--lime);box-shadow:0 14px 34px -14px rgb(198 244 50 / .28)}
+.budget-tile .label{font-size:12px;font-weight:500;line-height:1.5;min-height:36px;letter-spacing:.04em;color:var(--ink)}
+.budget-tile>b{font-size:clamp(27px,3.5vw,43px);font-weight:800;line-height:1.06;letter-spacing:-.045em;color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap;transition:transform .25s}
+.budget-tile:nth-child(even)>b{color:var(--lav)}
+.budget-tile:hover>b{transform:translateY(-3px)}
+.budget-note{font-size:13px;color:var(--muted);line-height:1.45}
+.budget-platforms{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.budget-platforms img{width:32px;height:32px;object-fit:contain;border-radius:6px;transition:transform .2s}
+.budget-platforms img:hover{transform:translateY(-3px) scale(1.1)}
+/* Keep text legible before an intersection observer triggers its motion. */
+.js .rv,.js .about-pts:not(.go) li,.js .about-pts:not(.go)~.about-close{opacity:1}
+.stat .ind{font-size:12px;letter-spacing:.045em}
+@media(max-width:900px){.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.band .stat .ind{font-size:11.5px;line-height:1.45}.band .stat span{font-size:13px;line-height:1.4}.band .stat b{font-size:clamp(25px,4.5vw,36px)}.stat:last-child{grid-column:1/-1}}
+@media(max-width:850px){.budget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.budget-tile>b{font-size:clamp(27px,5vw,40px)}}
+@media(max-width:480px){.budget-tile{padding:15px 12px;gap:9px}.budget-grid{gap:8px}.budget-tile>b{font-size:clamp(24px,6.2vw,30px)}.budget-lede{font-size:14px}.budget-tile .label{font-size:11.5px;min-height:36px}.budget-note{font-size:12px}.budget-platforms{gap:6px}.budget-platforms img{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.budget-tile,.budget-tile>b,.budget-platforms img{transition:none!important;transform:none!important}}
+</style>
+</head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <header class="top">
@@ -385,6 +409,19 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted)}
       <div class="stat"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4.5-8 12-9-1 7.5-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.6"/></svg></i><span class="ind">Marketing industry</span><b>5</b><span>deals won from 87 leads in five weeks</span></div>
       <div class="stat"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v9"/><path d="M8.5 12.5 12 16l3.5-3.5"/></svg></i><span class="ind">Healthcare</span><b>&minus;87%</b><span>cost per conversion on Google Ads, Jul to Oct</span></div>
       <div class="stat"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span class="ind">Local SEO</span><b>100+</b><span>Google Business Profiles optimized</span></div>
+    </div>
+  </section>
+
+  <section class="block budget-scope" id="budget" aria-label="Media budget management">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">Media budget management</span><h2>Managing budgets. <em>Driving growth.</em></h2></div>
+      <p class="budget-lede">Multi-channel budget management across e-commerce and lead generation campaigns.</p>
+      <div class="budget-grid">
+        <article class="budget-tile"><span class="label">Monthly budget managed</span><b>≈Rp141M</b><span class="budget-note">Combined monthly account budgets</span></article>
+        <article class="budget-tile"><span class="label">Largest single-account budget</span><b>≈Rp80M</b><span class="budget-note">Monthly budget managed</span></article>
+        <article class="budget-tile"><span class="label">Client accounts supported</span><b>10+</b><span class="budget-note">4 independently managed</span></article>
+        <article class="budget-tile"><span class="label">Advertising platforms</span><b>3</b><div class="budget-platforms"><img src="ic-meta.png" alt="Meta Ads" width="32" height="32"><img src="ic-googleads.png" alt="Google Ads" width="32" height="32"><img src="ic-shopee.png" alt="Shopee Ads" width="32" height="32"></div></article>
+      </div>
     </div>
   </section>
 
@@ -733,7 +770,7 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted)}
     t.split("").forEach(function(c,i){var sp=document.createElement("span");sp.className="ltr";sp.setAttribute("aria-hidden","true");sp.style.animationDelay=(0.45+i*0.06)+"s";sp.textContent=c;em.appendChild(sp);});}
 
   /* 2. reveal on scroll */
-  var targets=$(".sec-head,.card,.feature,.company,.contact-box,.about-grid p,.stat,.tools,.edu");
+  var targets=$(".sec-head,.card,.feature,.company,.contact-box,.about-grid p,.stat,.tools,.edu,.budget-tile");
   targets.forEach(function(el,i){
     if(!reduce){el.classList.add("rv");}
   });
@@ -749,7 +786,7 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted)}
   } else {$(".rv").forEach(function(el){el.classList.add("in");});}
 
   /* 1. count-up numbers */
-  var nums=$(".stat b,.res b,.card .big b,.yrs b");
+  var nums=$(".stat b,.res b,.card .big b,.yrs b,.budget-tile>b");
   var cio="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;cio.unobserve(e.target);run(e.target);});},{threshold:0.6}):null;
   function run(el){
@@ -762,7 +799,7 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted)}
     var txt=el.textContent,m=txt.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
     if(!m)return;
     el._c={pre:m[1],val:parseFloat(m[2]),dec:(m[2].split(".")[1]||"").length,suf:m[3],full:txt};
-    if(!reduce&&cio){el.textContent=m[1]+(0).toFixed(el._c.dec)+m[3];cio.observe(el);}
+    if(!reduce&&cio){cio.observe(el);}
   });
 
   /* 3. magnetic CTA */
