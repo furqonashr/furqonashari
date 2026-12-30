@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Furqon Ashari · Performance Marketing Specialist</title>
 <meta name="description" content="Furqon Ashari, Performance Marketing Specialist in Jakarta. Meta Ads (CPAS), Google Ads and Shopee Ads case studies: 13.5x Meta CPAS ROAS, 25.0x Shopee Ads ROAS, and 100+ Google Business Profiles optimized.">
 <meta name="author" content="Furqon Ashari">
-<meta name="theme-color" content="#0a1322">
+<meta name="theme-color" content="#101e1b">
 <link rel="canonical" href="https://portfolio-furqon.vercel.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -362,9 +362,9 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted)}
 @media(max-width:480px){.budget-tile{padding:15px 12px;gap:9px}.budget-grid{gap:8px}.budget-tile>b{font-size:clamp(24px,6.2vw,30px)}.budget-lede{font-size:14px}.budget-tile .label{font-size:11.5px;min-height:36px}.budget-note{font-size:12px}.budget-platforms{gap:6px}.budget-platforms img{width:27px;height:27px}}
 @media(prefers-reduced-motion:reduce){.budget-tile,.budget-tile>b,.budget-platforms img{transition:none!important;transform:none!important}}
 </style>
-<script>(function(){var a=["original","forest","studio"],t;try{t=new URLSearchParams(location.search).get("theme");if(a.indexOf(t)<0)t=localStorage.getItem("furqon-theme");if(a.indexOf(t)<0)t="original";localStorage.setItem("furqon-theme",t)}catch(e){if(a.indexOf(t)<0)t="original"}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=({original:"#0a1322",forest:"#101e1b",studio:"#f5f1e8"})[t]})();</script>
-<link rel="stylesheet" href="/portfolio-theme.css">
-<script defer src="/portfolio-theme.js"></script>
+<script>(function(){var t="dark";try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="studio")t="light";else if(q==="dark"||q==="forest"||q==="original")t="dark";else if(localStorage.getItem("furqon-color-mode")==="light")t="light";localStorage.setItem("furqon-color-mode",t)}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f5f1e8":"#101e1b"})();</script>
+<link rel="stylesheet" href="/portfolio-theme.css?v=2">
+<script defer src="/portfolio-theme.js?v=2"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -378,7 +378,7 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted)}
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a class="cta" href="#contact">Let's talk</a>
-    <label class="theme-control"><select class="theme-select" aria-label="Choose website theme"><option value="original">Original</option><option value="forest">Forest Editorial</option><option value="studio">Modern Studio</option></select></label></nav>
+    <button type="button" class="theme-toggle" role="switch" aria-label="Light mode" aria-checked="false" title="Switch to light mode"><span class="theme-track" aria-hidden="true"><span class="theme-thumb">☾</span></span><span class="theme-label" aria-hidden="true">Dark mode</span></button></nav>
   </div>
 </header>
 

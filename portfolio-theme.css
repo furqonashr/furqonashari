@@ -1,10 +1,10 @@
-/* Portfolio theme variants. Original keeps the existing visual identity. */
+/* Forest dark mode and Modern Studio light mode. */
 :root{--on-accent:#0a1322;--overlay:#0a1322;--overlay-ink:#eef2f7;--negative:#ff8f7d;--third:#7fe0c0;--on-secondary:#0a1322}
-:root[data-theme="forest"]{
+:root[data-theme="dark"]{
  color-scheme:dark;--bg:#101e1b;--surface:#20332b;--ink:#f1eee5;--muted:#bbc9bb;--line:#354a3e;--accent:#c5e38d;--name:#c5e38d;--lime:#c5e38d;--lav:#e3bc87;--lav-soft:#3c3325;--accent-soft:#2a3e25;--band:#182b23;--band-ink:#f1eee5;--band-muted:#c1d0c1;
  --on-accent:#101e1b;--overlay:#101e1b;--overlay-ink:#f1eee5;--negative:#ffad9b;--third:#9cc8b0;--on-secondary:#101e1b
 }
-:root[data-theme="studio"]{
+:root[data-theme="light"]{
  color-scheme:light;--bg:#f5f1e8;--surface:#fffdf8;--ink:#232322;--muted:#625f56;--line:#d5ccbd;--accent:#335b4a;--name:#335b4a;--lime:#335b4a;--lav:#ae512f;--lav-soft:#f0dfd3;--accent-soft:#e0e9df;--band:#e8e3d8;--band-ink:#232322;--band-muted:#625f56;
  --on-accent:#fffdf8;--overlay:#232322;--overlay-ink:#f5f1e8;--negative:#9d3b2e;--third:#3c7765;--on-secondary:#fffdf8
 }
@@ -36,14 +36,28 @@
 :root[data-theme] .more{box-shadow:0 6px 18px -6px color-mix(in srgb,var(--lime) 40%,transparent)}
 :root[data-theme] .more:hover{box-shadow:0 10px 24px -6px color-mix(in srgb,var(--lime) 55%,transparent)}
 :root[data-theme] .chip:hover{box-shadow:0 6px 18px -8px color-mix(in srgb,var(--lime) 45%,transparent)}
-/* Compact native control, usable with a keyboard and touch. */
+/* Contrast-aware before/after controls in both modes. */
+:root[data-theme] .cmp-btn.af.on,:root[data-theme] .cmp-btn.af.on span,:root[data-theme] .cmp-btn.af.on b{color:var(--on-accent)}
+:root[data-theme] .cmp-knob,:root[data-theme] .cmp-tag.a{color:var(--on-accent)}
+:root[data-theme] .cmp-tag.b{color:var(--on-secondary)}
+:root[data-theme] .cmp-tag.a::before{background:var(--on-accent)}
+:root[data-theme] .cmp-btn.af{border-color:color-mix(in srgb,var(--lime) 55%,transparent)}
+:root[data-theme] .cmp-btn.af.on{border-color:var(--lime);box-shadow:0 10px 30px -10px color-mix(in srgb,var(--lime) 44%,transparent)}
+:root[data-theme] .cmp-btn.bf.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--lav) 18%,transparent)}
+:root[data-theme] .cmp-stage{box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 12%,transparent),0 18px 50px -16px color-mix(in srgb,var(--lime) 33%,transparent);animation-name:theme-cmpglow}
+@keyframes theme-cmpglow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--lime) 7%,transparent),0 22px 60px -14px color-mix(in srgb,var(--lime) 44%,transparent)}}
+:root[data-theme] .cmp-line{box-shadow:0 0 14px color-mix(in srgb,var(--lime) 60%,transparent)}
+:root[data-theme] .cmp-knob{box-shadow:0 6px 22px rgba(0,0,0,.25),0 0 0 6px color-mix(in srgb,var(--lime) 28%,transparent)}
+:root[data-theme] .cmp-tag.a{box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 25%,transparent),0 8px 20px -6px color-mix(in srgb,var(--lime) 50%,transparent)}
+/* Accessible compact mode switch. */
 .top nav{align-items:center;column-gap:18px}
-.theme-control{position:relative;display:inline-flex;align-items:center;gap:6px;isolation:isolate;color:var(--ink)}
-.theme-control::before{content:"";width:11px;height:11px;background:var(--lime);border:1px solid var(--line);border-radius:50%;position:absolute;left:10px;pointer-events:none;z-index:1}
-.theme-select{appearance:auto;font:600 12px var(--font-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 8px 9px 27px;max-width:146px;cursor:pointer}
-.theme-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.theme-select:hover{border-color:var(--accent)}
-.theme-select option{color:var(--ink);background:var(--surface)}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;white-space:nowrap;background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 9px 5px 5px;min-height:36px;color:var(--ink);font:600 12px var(--font-body);cursor:pointer;transition:border-color .2s,background .2s}
+.theme-toggle:hover{border-color:var(--accent);background:var(--surface)}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.theme-track{display:inline-flex;align-items:center;position:relative;width:40px;height:23px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--line);flex-shrink:0}
+.theme-thumb{display:grid;place-items:center;position:absolute;left:2px;width:17px;height:17px;border-radius:50%;background:var(--lime);color:var(--on-accent);font:700 14px/1 system-ui,sans-serif;transition:transform .23s ease}
+.theme-toggle[aria-checked="true"] .theme-thumb{transform:translateX(17px)}
 @media(max-width:860px){.top nav{column-gap:9px;flex-wrap:nowrap}.top nav a:not(.cta){display:none}}
-@media(max-width:420px){.top .wrap{gap:8px}.theme-select{max-width:122px;font-size:11px;padding:8px 4px 8px 22px}.theme-control::before{left:7px;width:9px;height:9px}.top nav{column-gap:7px}.top nav a.cta{font-size:12px;white-space:nowrap}}
+@media(max-width:420px){.top .wrap{gap:8px}.theme-toggle{font-size:11px;padding-right:7px}.top nav{column-gap:7px}.top nav a.cta{font-size:12px;white-space:nowrap}}
 @media(max-width:355px){.top nav a.cta{display:none}}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-thumb{transition:none}:root[data-theme] .cmp-stage{animation:none}}
