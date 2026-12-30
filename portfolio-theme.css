@@ -1,0 +1,49 @@
+/* Portfolio theme variants. Original keeps the existing visual identity. */
+:root{--on-accent:#0a1322;--overlay:#0a1322;--overlay-ink:#eef2f7;--negative:#ff8f7d;--third:#7fe0c0;--on-secondary:#0a1322}
+:root[data-theme="forest"]{
+ color-scheme:dark;--bg:#101e1b;--surface:#20332b;--ink:#f1eee5;--muted:#bbc9bb;--line:#354a3e;--accent:#c5e38d;--name:#c5e38d;--lime:#c5e38d;--lav:#e3bc87;--lav-soft:#3c3325;--accent-soft:#2a3e25;--band:#182b23;--band-ink:#f1eee5;--band-muted:#c1d0c1;
+ --on-accent:#101e1b;--overlay:#101e1b;--overlay-ink:#f1eee5;--negative:#ffad9b;--third:#9cc8b0;--on-secondary:#101e1b
+}
+:root[data-theme="studio"]{
+ color-scheme:light;--bg:#f5f1e8;--surface:#fffdf8;--ink:#232322;--muted:#625f56;--line:#d5ccbd;--accent:#335b4a;--name:#335b4a;--lime:#335b4a;--lav:#ae512f;--lav-soft:#f0dfd3;--accent-soft:#e0e9df;--band:#e8e3d8;--band-ink:#232322;--band-muted:#625f56;
+ --on-accent:#fffdf8;--overlay:#232322;--overlay-ink:#f5f1e8;--negative:#9d3b2e;--third:#3c7765;--on-secondary:#fffdf8
+}
+/* Theme-aware buttons, chart colors and tooltips */
+:root[data-theme] .btn.pri,:root[data-theme] .more,:root[data-theme] .seg button[aria-selected="true"],:root[data-theme] .hm-tabs button[aria-selected="true"],:root[data-theme] .bx-chip,:root[data-theme] .steps li::before,:root[data-theme] .ba .knob{color:var(--on-accent)}
+:root[data-theme] .hm-steps button[aria-selected="true"]{color:var(--on-secondary)}
+:root[data-theme] .cta:hover{color:var(--on-accent)!important}
+:root[data-theme] .about-talk:hover{color:var(--on-accent)}
+:root[data-theme] .more i{background:var(--on-accent);color:var(--lime)}
+:root[data-theme] .tip{background:var(--bg);color:var(--ink)}
+:root[data-theme] .ba .tag,:root[data-theme] .hm-badge{background:var(--overlay);color:var(--overlay-ink)}
+:root[data-theme] .chart .trend{stroke:var(--lav)}
+:root[data-theme] .chart .dot{fill:var(--surface);stroke:var(--lav)}
+:root[data-theme] .chart rect.bar:focus{stroke:var(--ink)}
+:root[data-theme] svg [fill="#c6f432" i]{fill:var(--lime)}
+:root[data-theme] svg [fill="#b4a7ff" i]{fill:var(--lav)}
+:root[data-theme] svg [stroke="#c6f432" i]{stroke:var(--lime)}
+:root[data-theme] svg [stroke="#b4a7ff" i]{stroke:var(--lav)}
+:root[data-theme] svg [stroke="#22314a" i]{stroke:var(--line)}
+:root[data-theme] svg [fill="#eef2f7" i]{fill:var(--ink)}
+:root[data-theme] svg [fill="#0a1322" i]{fill:var(--bg)}
+:root[data-theme] .tlx-head strong{color:var(--negative)}
+:root[data-theme] .tlx-steps li{--c:var(--negative)}
+:root[data-theme] .tlx-steps li.on.lit{--c:var(--lime)}
+:root[data-theme] .about-pts li{--c:var(--lav);--cs:color-mix(in srgb,var(--lav) 16%,transparent)}
+:root[data-theme] .about-pts li:nth-child(2){--c:var(--negative);--cs:color-mix(in srgb,var(--negative) 16%,transparent)}
+:root[data-theme] .about-pts li:nth-child(3){--c:var(--third);--cs:color-mix(in srgb,var(--third) 16%,transparent)}
+:root[data-theme] .card:hover,:root[data-theme] .next a:hover,:root[data-theme] .feature:hover,:root[data-theme] .budget-tile:hover{box-shadow:0 14px 34px -14px color-mix(in srgb,var(--lime) 28%,transparent)}
+:root[data-theme] .more{box-shadow:0 6px 18px -6px color-mix(in srgb,var(--lime) 40%,transparent)}
+:root[data-theme] .more:hover{box-shadow:0 10px 24px -6px color-mix(in srgb,var(--lime) 55%,transparent)}
+:root[data-theme] .chip:hover{box-shadow:0 6px 18px -8px color-mix(in srgb,var(--lime) 45%,transparent)}
+/* Compact native control, usable with a keyboard and touch. */
+.top nav{align-items:center;column-gap:18px}
+.theme-control{position:relative;display:inline-flex;align-items:center;gap:6px;isolation:isolate;color:var(--ink)}
+.theme-control::before{content:"";width:11px;height:11px;background:var(--lime);border:1px solid var(--line);border-radius:50%;position:absolute;left:10px;pointer-events:none;z-index:1}
+.theme-select{appearance:auto;font:600 12px var(--font-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 8px 9px 27px;max-width:146px;cursor:pointer}
+.theme-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.theme-select:hover{border-color:var(--accent)}
+.theme-select option{color:var(--ink);background:var(--surface)}
+@media(max-width:860px){.top nav{column-gap:9px;flex-wrap:nowrap}.top nav a:not(.cta){display:none}}
+@media(max-width:420px){.top .wrap{gap:8px}.theme-select{max-width:122px;font-size:11px;padding:8px 4px 8px 22px}.theme-control::before{left:7px;width:9px;height:9px}.top nav{column-gap:7px}.top nav a.cta{font-size:12px;white-space:nowrap}}
+@media(max-width:355px){.top nav a.cta{display:none}}
